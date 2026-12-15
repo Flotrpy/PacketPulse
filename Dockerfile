@@ -11,7 +11,7 @@ RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
-FROM golang:1.24-bookworm AS api
+FROM golang:1.27-bookworm AS api
 WORKDIR /src/backend
 ENV GOTOOLCHAIN=local CGO_ENABLED=0
 COPY backend/go.mod backend/go.sum ./
@@ -26,7 +26,7 @@ RUN for t in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
 
 # City-level IP geolocation (DB-IP Lite, CC BY 4.0, monthly) so router hops on
 # real traces can be placed. Falls back to last month early in the month.
-FROM golang:1.24-bookworm AS geoip
+FROM golang:1.27-bookworm AS geoip
 RUN mkdir -p /out && ym=$(date -u +%Y-%m) && pm=$(date -u -d "$(date -u +%Y-%m-15) -1 month" +%Y-%m) && \
     (curl -fsSL "https://download.db-ip.com/free/dbip-city-lite-$ym.mmdb.gz" -o /tmp/city.gz || \
      curl -fsSL "https://download.db-ip.com/free/dbip-city-lite-$pm.mmdb.gz" -o /tmp/city.gz) && \
