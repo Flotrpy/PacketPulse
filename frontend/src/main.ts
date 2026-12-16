@@ -8,6 +8,9 @@
  *   &class=...     data classification to evaluate in Business Mode (class=tags: each path's ingestion tags;
  *                  the default with ?live=1)
  */
+import "@fontsource-variable/inter";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/600.css";
 import { PacketGlobe } from "./PacketGlobe";
 import { statusOf } from "./core/health";
 import type { HopSelection } from "./core/types";
@@ -19,6 +22,7 @@ import { connectBackend } from "./data/streamClient";
 import { TracePanel } from "./agent/TracePanel";
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as T;
+const HEALTH_LABEL = { green: "healthy", amber: "degraded", red: "congested" } as const;
 const container = $("#globe");
 const statusEl = $("#status");
 const inspector = $("#inspector");
@@ -116,7 +120,7 @@ function renderInspector(sel: HopSelection | null): void {
       <dt>rtt</dt><dd>${h.rttMs.toFixed(1)} ms</dd>
       <dt>jitter</dt><dd>${(h.jitterMs ?? 0).toFixed(1)} ms</dd>
       <dt>loss</dt><dd>${(h.lossPct ?? 0).toFixed(1)} %</dd>
-      <dt>health</dt><dd>${sel.hopIndex === 0 ? "source" : `<span class="pill ${st}">${st}</span> latency ×${sel.latencyExcess.toFixed(2)} of light-speed`}</dd>
+      <dt>health</dt><dd>${sel.hopIndex === 0 ? "source" : `<span class="pill ${st}">${HEALTH_LABEL[st]}</span> latency ×${sel.latencyExcess.toFixed(2)} of light-speed`}</dd>
       ${h.borderViolation ? `<dt>policy</dt><dd><span class="pill red">border violation</span></dd>` : ""}
       ${complianceRows(sel)}
     </dl>

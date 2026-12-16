@@ -91,21 +91,22 @@ describe("health colour mapping", () => {
     expect(statusOf(segmentHealth({ rttMs: 1 }, { rttMs: 41 }, 10).severity)).toBe("red");
   });
 
-  it("gradient runs green -> amber -> red", () => {
-    const [r0, g0] = severityColor(0);
-    const [r5, g5] = severityColor(0.55);
+  it("gradient runs blue -> yellow -> vermillion (colour-blind safe: blue vs orange axis)", () => {
+    const [r0, , b0] = severityColor(0);
+    const [r5, g5, b5] = severityColor(0.55);
     const [r1, g1, b1] = severityColor(1);
-    expect(g0).toBeGreaterThan(r0);
+    expect(b0).toBeGreaterThan(r0 * 2);
     expect(r5).toBeGreaterThan(0.9);
-    expect(g5).toBeGreaterThan(0.5);
+    expect(g5).toBeGreaterThan(0.7);
+    expect(b5).toBeLessThan(0.3);
     expect(r1).toBeGreaterThan(0.9);
-    expect(g1).toBeLessThan(0.2);
-    expect(b1).toBeLessThan(0.2);
+    expect(g1).toBeLessThan(0.5);
+    expect(b1).toBeLessThan(0.3);
   });
 
   it("generates GLSL from the same stops", () => {
     expect(GLSL_HEALTH).toContain("vec3 severityColor(float s)");
     expect(GLSL_HEALTH.match(/return mix/g)?.length).toBe(4);
-    expect(GLSL_HEALTH).toContain("vec3(1.0000, 0.1200, 0.1200)");
+    expect(GLSL_HEALTH).toContain("vec3(1.0000, 0.4200, 0.2400)");
   });
 });

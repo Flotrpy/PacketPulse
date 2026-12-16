@@ -69,11 +69,11 @@ export type RGB = [number, number, number];
 
 /** Gradient stops [position, r, g, b] (linear-ish sRGB, 0..1). */
 export const GRADIENT_STOPS: ReadonlyArray<[number, number, number, number]> = [
-  [0.0, 0.1, 1.0, 0.55], // glowing green
-  [0.35, 0.45, 1.0, 0.3], // yellow-green edge of "healthy"
-  [0.55, 1.0, 0.7, 0.12], // amber
-  [0.8, 1.0, 0.45, 0.08], // deep amber
-  [1.0, 1.0, 0.12, 0.12], // red
+  [0.0, 0.34, 0.71, 0.91], // sky blue: healthy
+  [0.35, 0.48, 0.83, 0.77], // blue-green edge of "healthy"
+  [0.55, 0.94, 0.79, 0.23], // yellow: degraded
+  [0.8, 0.94, 0.58, 0.17], // orange
+  [1.0, 1.0, 0.42, 0.24], // vermillion: congested / loss
 ];
 
 export function severityColor(s: number, out: RGB = [0, 0, 0]): RGB {
